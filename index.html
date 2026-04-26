@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Neon Snake Rush</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>Neon Snake Rush</h1>
+        <button id="homeFromGameBtn" class="icon-btn" aria-label="Back to menu">Menu</button>
+      </header>
+
+      <section id="homeScreen" class="screen active">
+        <div class="card hero">
+          <h2>Arcade Snake, Mobile Style</h2>
+          <p>Swipe, survive, level up, and chase hidden rewards.</p>
+          <div class="stats-row">
+            <span>High Score: <strong id="highScoreLabel">0</strong></span>
+            <span>Coins: <strong id="coinLabel">0</strong></span>
+          </div>
+        </div>
+        <div class="menu-grid">
+          <button id="playBtn" class="menu-btn primary">Play</button>
+          <button id="levelsBtn" class="menu-btn">Levels</button>
+          <button id="shopBtn" class="menu-btn">Shop</button>
+          <button id="settingsBtn" class="menu-btn">Settings</button>
+        </div>
+        <div class="card achievements-card">
+          <h3>Achievements</h3>
+          <div id="achievementList" class="achievement-list"></div>
+        </div>
+      </section>
+
+      <section id="levelsScreen" class="screen">
+        <div class="screen-head">
+          <h2>Levels</h2>
+          <button data-back="home" class="text-btn">Back</button>
+        </div>
+        <p class="screen-sub">Beat each level to unlock the next. Secret level unlocks from a hidden pattern.</p>
+        <div id="levelGrid" class="level-grid"></div>
+      </section>
+
+      <section id="shopScreen" class="screen">
+        <div class="screen-head">
+          <h2>Shop</h2>
+          <button data-back="home" class="text-btn">Back</button>
+        </div>
+
+        <div class="card">
+          <h3>Skins</h3>
+          <div id="skinGrid" class="skin-grid"></div>
+        </div>
+
+        <div class="card monetization-card">
+          <h3>Premium</h3>
+          <button id="removeAdsBtn" class="menu-btn">Remove Ads (IAP)</button>
+          <button id="premiumSkinBtn" class="menu-btn">Buy Premium Skins (IAP)</button>
+          <button id="restorePurchasesBtn" class="menu-btn ghost">Restore Purchases</button>
+        </div>
+      </section>
+
+      <section id="settingsScreen" class="screen">
+        <div class="screen-head">
+          <h2>Settings</h2>
+          <button data-back="home" class="text-btn">Back</button>
+        </div>
+        <div class="card settings-grid">
+          <label class="toggle-row">
+            <span>Sound Effects</span>
+            <input type="checkbox" id="soundToggle" checked />
+          </label>
+          <label class="toggle-row">
+            <span>Background Music</span>
+            <input type="checkbox" id="musicToggle" />
+          </label>
+          <label class="toggle-row">
+            <span>Haptics</span>
+            <input type="checkbox" id="hapticToggle" checked />
+          </label>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen">
+        <div class="hud">
+          <span>Level <strong id="hudLevel">1</strong></span>
+          <span>Score <strong id="hudScore">0</strong></span>
+          <span>Target <strong id="hudTarget">0</strong></span>
+          <span>Best <strong id="hudHigh">0</strong></span>
+        </div>
+
+        <div id="boardWrap" class="board-wrap">
+          <canvas id="gameCanvas" width="360" height="360"></canvas>
+          <div id="pauseOverlay" class="overlay hidden">Paused</div>
+        </div>
+
+        <div class="game-actions">
+          <button id="pauseBtn" class="menu-btn">Pause</button>
+          <button id="resumeBtn" class="menu-btn hidden">Resume</button>
+        </div>
+
+        <div class="touch-controls" aria-label="Direction controls">
+          <button data-dir="up" class="ctrl-btn">Up</button>
+          <div class="mid-controls">
+            <button data-dir="left" class="ctrl-btn">Left</button>
+            <button data-dir="down" class="ctrl-btn">Down</button>
+            <button data-dir="right" class="ctrl-btn">Right</button>
+          </div>
+        </div>
+
+        <div id="powerupHud" class="powerup-hud"></div>
+
+        <div id="gameOverPanel" class="result-panel hidden">
+          <h3>Game Over</h3>
+          <p>Score: <strong id="finalScore">0</strong></p>
+          <p>Level: <strong id="finalLevel">1</strong></p>
+          <div class="panel-actions">
+            <button id="retryBtn" class="menu-btn primary">Retry</button>
+            <button id="extraLifeBtn" class="menu-btn">Watch Ad: Extra Life</button>
+          </div>
+        </div>
+
+        <div id="levelCompletePanel" class="result-panel hidden">
+          <h3>Level Complete</h3>
+          <p>Level <strong id="completedLevel">1</strong> cleared.</p>
+          <div class="panel-actions">
+            <button id="nextLevelBtn" class="menu-btn primary">Next Level</button>
+            <button id="doubleRewardBtn" class="menu-btn">Watch Ad: Double Coins</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="dailyRewardPanel" class="floating-panel hidden">
+        <h3>Daily Reward</h3>
+        <p id="dailyRewardText"></p>
+        <button id="dailyRewardClose" class="menu-btn primary">Claim</button>
+      </div>
+
+      <div id="toast" class="toast"></div>
+      <div id="bannerSpacer" class="banner-spacer"></div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
