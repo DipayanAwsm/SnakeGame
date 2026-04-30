@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Android release signing secrets
+android/key.properties
+android/keystore/

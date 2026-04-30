@@ -5,12 +5,15 @@
   "description": "Mobile-first Snake game with levels, retention systems, and monetization hooks for Capacitor Android.",
   "scripts": {
     "dev": "http-server . -p 5173 -c-1",
-    "build": "echo 'Static web build ready'",
+    "build": "node scripts/build-web.mjs",
     "cap:add:android": "npx cap add android",
-    "cap:sync": "npx cap sync android",
+    "cap:sync": "npm run build && npx cap sync android",
     "cap:open": "npx cap open android",
+    "android:apply-logo": "python3 scripts/apply_android_logo.py",
     "android:debug": "cd android && ./gradlew assembleDebug",
-    "android:release": "cd android && ./gradlew bundleRelease"
+    "android:release": "npm run build && cd android && ./gradlew bundleRelease",
+    "playstore:assets": "python3 scripts/generate_playstore_assets.py",
+    "playstore:build": "bash playstore/release/build-release.sh"
   },
   "dependencies": {
     "@capacitor-community/admob": "^5.3.1",

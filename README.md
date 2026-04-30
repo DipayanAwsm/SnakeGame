@@ -25,6 +25,9 @@ Complete mobile Snake game with campaign levels, retention loops, and monetizati
 - `style.css` - responsive mobile-first dark/neon UI
 - `game.js` - game engine, level logic, retention systems, ad/IAP service wrappers
 - `assets/` - optional media assets (kept light)
+- `assets/logo.svg` - game logo used in app header and branding
+- `scripts/` - build and Play Store asset generation scripts
+- `playstore/` - store assets, metadata templates, and release checklist
 - `capacitor.config.ts` - Capacitor app config
 - `package.json` - scripts and dependencies
 
@@ -39,6 +42,14 @@ Complete mobile Snake game with campaign levels, retention loops, and monetizati
    npm run dev
    ```
 3. Open `http://localhost:5173`
+
+## Build Web Assets for Android
+
+```bash
+npm run build
+```
+
+This copies the deployable web files into `dist/` (Capacitor `webDir`).
 
 ## Capacitor Android Setup
 
@@ -137,6 +148,31 @@ Output typically in `android/app/build/outputs/bundle/release/`.
 
 Use Android Studio to configure signing (`Build > Generate Signed Bundle/APK`) if needed.
 
+## Play Store Release Structure
+
+- `playstore/assets/` - app icon, feature graphic, screenshots folder
+- `playstore/metadata/` - store listing text template
+- `playstore/release/` - release script + checklist + signing template
+- `playstore/release/SIGNING_SETUP.md` - keystore and release-signing setup
+
+### Generate Play Store assets
+
+```bash
+npm run playstore:assets
+```
+
+### Apply logo to Android launcher icons
+
+```bash
+npm run android:apply-logo
+```
+
+### Build Play Store AAB pipeline
+
+```bash
+npm run playstore:build
+```
+
 ## Play Store Deployment Checklist
 
 1. Create application in Google Play Console
@@ -162,4 +198,3 @@ Use Android Studio to configure signing (`Build > Generate Signed Bundle/APK`) i
 - Daily rewards for returning users
 - Achievement rewards for progression targets
 - Rewarded ad choices for extra life / bonus coins
-

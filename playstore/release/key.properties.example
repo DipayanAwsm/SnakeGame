@@ -1,0 +1,6 @@
+# Copy this file to android/key.properties and replace placeholders.
+# Do not commit real keystore credentials.
+storeFile=../keystore/release-keystore.jks
+storePassword=CHANGE_ME
+keyAlias=release
+keyPassword=CHANGE_ME
